@@ -14,10 +14,16 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', async () => {
+  it('should render the Degrau navigation and all reference topics', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, app-degrau');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Sua jornada');
+    const referenceTab = Array.from(compiled.querySelectorAll('button')).find((button) =>
+      button.textContent?.includes('Degrau'),
+    );
+    referenceTab?.click();
+    fixture.detectChanges();
+    expect(compiled.querySelectorAll('.reference-card').length).toBe(6);
   });
 });
