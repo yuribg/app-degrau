@@ -17,6 +17,9 @@ const emptyEntry = (): DayEntry => ({
   topics: {},
 });
 
+const MOCK_EMAIL = 'usuario@email.com';
+const MOCK_PASSWORD = '123';
+
 const localDateKey = (date: Date): string =>
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 
@@ -51,6 +54,10 @@ export class App {
   protected readonly panelOpen = signal(false);
   protected readonly expandedDailyTopics = signal(new Set<string>());
   protected readonly expandedReferenceTopics = signal(new Set<string>(['1']));
+  protected readonly authenticated = signal(false);
+  protected readonly loginEmail = signal('');
+  protected readonly loginPassword = signal('');
+  protected readonly loginError = signal('');
 
   protected readonly calendarCells = computed(() => {
     const month = this.viewMonth();
@@ -120,6 +127,35 @@ export class App {
     this.store = store;
     this.entries = store.entries;
     this.status = store.status;
+  }
+
+  protected login(event: SubmitEvent): void {
+    event.preventDefault();
+    if (
+      this.loginEmail().trim().toLowerCase() === MOCK_EMAIL &&
+      this.loginPassword() === MOCK_PASSWORD
+    ) {
+      this.authenticated.set(true);
+      this.loginPassword.set('');
+      this.loginError.set('');
+      return;
+    }
+    this.loginError.set('E-mail ou senha incorretos. Tente novamente.');
+  }
+
+  protected logout(): void {
+    this.authenticated.set(false);
+    this.loginPassword.set('');
+  }
+
+  protected updateLoginEmail(value: string): void {
+    this.loginEmail.set(value);
+    this.loginError.set('');
+  }
+
+  protected updateLoginPassword(value: string): void {
+    this.loginPassword.set(value);
+    this.loginError.set('');
   }
 
   protected setTab(tab: Tab): void {

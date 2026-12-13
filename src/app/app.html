@@ -1,3 +1,60 @@
+@if (!authenticated()) {
+  <main class="login-page">
+    <section class="login-card" aria-labelledby="login-title">
+      <a class="login-brand" href="#" (click)="$event.preventDefault()" aria-label="Degrau">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-copy"><strong>Degrau</strong><small>Diário de estudos e prática</small></span>
+      </a>
+
+      <div class="login-heading">
+        <p class="eyebrow">Seu espaço de estudos</p>
+        <h1 id="login-title">Boas-vindas de volta</h1>
+        <p>Acesse seu diário e continue sua jornada, um passo de cada vez.</p>
+      </div>
+
+      <form class="login-form" (submit)="login($event)">
+        <label class="login-field" for="login-email">
+          <span>E-mail</span>
+          <input
+            id="login-email"
+            type="email"
+            autocomplete="username"
+            placeholder="voce@exemplo.com"
+            required
+            [value]="loginEmail()"
+            (input)="updateLoginEmail($any($event.target).value)"
+          />
+        </label>
+        <label class="login-field" for="login-password">
+          <span>Senha</span>
+          <input
+            id="login-password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Digite sua senha"
+            required
+            [value]="loginPassword()"
+            (input)="updateLoginPassword($any($event.target).value)"
+          />
+        </label>
+        @if (loginError()) {
+          <p class="login-error" role="alert">{{ loginError() }}</p>
+        }
+        <button class="login-submit" type="submit">Entrar <span aria-hidden="true">→</span></button>
+      </form>
+
+      <aside class="demo-access" aria-label="Credenciais de demonstração">
+        <span class="demo-icon" aria-hidden="true">✦</span>
+        <div>
+          <strong>Acesso de demonstração</strong>
+          <p>Usuário: <code>usuario@email.com</code></p>
+          <p>Senha: <code>123</code></p>
+        </div>
+      </aside>
+      <p class="login-disclaimer">Acesso demonstrativo. Seus registros permanecem neste dispositivo.</p>
+    </section>
+  </main>
+} @else {
 <div class="app-shell">
   <header class="app-header">
     <a class="brand" href="#" (click)="$event.preventDefault(); setTab('agenda')" aria-label="Degrau, página inicial">
@@ -18,6 +75,10 @@
         <span>Importar</span>
         <input type="file" accept="application/json,.json" (change)="importData($event)" />
       </label>
+      <button class="tool-button logout-button" type="button" (click)="logout()" aria-label="Sair">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7" /></svg>
+        <span>Sair</span>
+      </button>
     </div>
   </header>
 
@@ -249,3 +310,4 @@
     <footer class="app-footer"><span>Degrau</span><span>Conhecer a si mesmo para transformar o mundo.</span></footer>
   </main>
 </div>
+}
